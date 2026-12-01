@@ -1,0 +1,133 @@
+html[data-theme="dark"] body{background:var(--plum);color:var(--butter)}html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4{color:var(--butter)}html[data-theme="dark"] p,html[data-theme="dark"] .muted{color:rgba(242,217,141,.72)}html[data-theme="dark"] .site-header{background:var(--plum);border-color:rgba(242,217,141,.2)}html[data-theme="dark"] .main-nav>a,html[data-theme="dark"] .nav-dropdown>button{color:var(--butter)}html[data-theme="dark"] .brand-name{color:var(--butter)}html[data-theme="dark"] .icon-btn{border-color:rgba(242,217,141,.3);color:var(--butter)}html[data-theme="dark"] .page-hero,html[data-theme="dark"] .hero-home,html[data-theme="dark"] .calendar-shell,html[data-theme="dark"] .booking-card,html[data-theme="dark"] .price-panel:not(.featured){background:rgba(217,154,154,.17)}html[data-theme="dark"] .hero-copy h1 em{color:var(--rose)}html[data-theme="dark"] .hero-copy p,html[data-theme="dark"] .page-hero p{color:rgba(73,48,71,.85)}html[data-theme="dark"] .hero-home h1,html[data-theme="dark"] .page-hero h1,html[data-theme="dark"] .page-hero .eyebrow{color:var(--plum)}html[data-theme="dark"] .page-hero .breadcrumb-line{color:var(--plum)}html[data-theme="dark"] .field,html[data-theme="dark"] .select-field{background:rgba(242,217,141,.08);color:var(--butter);border-color:rgba(242,217,141,.28)}html[data-theme="dark"] .field::placeholder{color:rgba(242,217,141,.55)}html[data-theme="dark"] .dropdown-panel{background:#5a3d58}html[data-theme="dark"] .class-card-meta,html[data-theme="dark"] .class-card p,html[data-theme="dark"] .class-price small{color:rgba(242,217,141,.68)}html[data-theme="dark"] .class-card-foot,html[data-theme="dark"] .cuisine-list,html[data-theme="dark"] .cuisine-item,html[data-theme="dark"] .workshop-list,html[data-theme="dark"] .workshop-row,html[data-theme="dark"] .detail-list-item,html[data-theme="dark"] .faq-item,html[data-theme="dark"] .stat-strip,html[data-theme="dark"] .stat-item{border-color:rgba(242,217,141,.22)}html[data-theme="dark"] .text-link{border-color:var(--butter)}html[data-theme="dark"] .btn-mise--outline{border-color:var(--butter);color:var(--butter)}html[data-theme="dark"] .btn-mise--outline:hover{background:var(--butter);color:var(--plum)}html[data-theme="dark"] .booking-panel,html[data-theme="dark"] .recipe-card,html[data-theme="dark"] .blog-card{background:rgba(217,154,154,.12)}html[data-theme="dark"] .session-option{border-color:rgba(242,217,141,.24)}html[data-theme="dark"] .session-option small{color:rgba(242,217,141,.65)}html[data-theme="dark"] .calendar-day{border-color:rgba(73,48,71,.2);color:var(--plum)}html[data-theme="dark"] .calendar-day.selected{background:var(--plum);color:var(--butter)}html[data-theme="dark"] .calendar-day-name{color:var(--plum)}html[data-theme="dark"] .summary-card{background:var(--butter);color:var(--plum)}html[data-theme="dark"] .summary-card h3,html[data-theme="dark"] .summary-card p{color:var(--plum)}html[data-theme="dark"] .summary-line{border-color:var(--plum-24)}html[data-theme="dark"] .auth-form h1{color:var(--butter)}html[data-theme="dark"] .newsletter{background:var(--rose)}html[data-theme="dark"] .contact-info{background:var(--butter);color:var(--plum)}html[data-theme="dark"] .contact-info h2,html[data-theme="dark"] .contact-info p{color:var(--plum)}html[data-theme="dark"] .mobile-nav a{border-color:rgba(242,217,141,.2)}html[data-theme="dark"] .mobile-nav{background:var(--plum)}
+
+/* =====================================================================
+   DARK MODE — site-wide repair layer
+   Root cause: light-theme text/border tokens (plum on plum) and light
+   surfaces (butter/rose) were left behind when the page went dark.
+   ===================================================================== */
+
+/* 1. Native controls (selects, date pickers, scrollbars) follow the theme */
+html[data-theme="dark"] { color-scheme: dark; }
+
+/* 2. Re-point the plum text/border tokens so every component that uses them
+      (eyebrows, labels, borders, breadcrumbs, booking steps…) is readable. */
+html[data-theme="dark"] {
+  --plum-90: rgba(242,217,141,.92);
+  --plum-72: rgba(242,217,141,.82);
+  --plum-24: rgba(242,217,141,.28);
+  --plum-12: rgba(242,217,141,.16);
+  --plum-06: rgba(242,217,141,.08);
+}
+/* …and put the original dark-ink tokens back on surfaces that stay light */
+html[data-theme="dark"] .tone-butter,
+html[data-theme="dark"] .tone-rose,
+html[data-theme="dark"] .contact-info,
+html[data-theme="dark"] .summary-card,
+html[data-theme="dark"] .hx1-od-paper,
+html[data-theme="dark"] .chef-band--butter,
+html[data-theme="dark"] .status.ok,
+html[data-theme="dark"] .gallery-tile span,
+html[data-theme="dark"] .hx2-tab.is-active,
+html[data-theme="dark"] .hx2-nb-tab.is-active,
+html[data-theme="dark"] .hx1-avatar.is-active {
+  --plum-90: rgba(73,48,71,.90);
+  --plum-72: rgba(73,48,71,.78);
+  --plum-24: rgba(73,48,71,.28);
+  --plum-12: rgba(73,48,71,.16);
+  --plum-06: rgba(73,48,71,.08);
+}
+
+/* 3. Body copy: slightly stronger so small text passes contrast */
+html[data-theme="dark"] body p,
+html[data-theme="dark"] body .muted { color: rgba(242,217,141,.84); }
+html[data-theme="dark"] body .class-card-meta,
+html[data-theme="dark"] body .class-card p,
+html[data-theme="dark"] body .class-price small,
+html[data-theme="dark"] body .session-option small,
+html[data-theme="dark"] body .dash-row small,
+html[data-theme="dark"] body .dash-label { color: rgba(242,217,141,.82); }
+html[data-theme="dark"] body dt { color: var(--butter); opacity: .9; }
+html[data-theme="dark"] body .eyebrow { color: rgba(242,217,141,.9); }
+html[data-theme="dark"] body .auth-form a u { color: var(--butter); }
+html[data-theme="dark"] body .breadcrumb-line,
+html[data-theme="dark"] body .breadcrumb-line a { color: rgba(242,217,141,.85); }
+
+/* 4. Page heroes (clay surface in dark): the old rules forced plum text */
+html[data-theme="dark"] body .page-hero { background: var(--clay-surface); }
+html[data-theme="dark"] body .page-hero h1,
+html[data-theme="dark"] body .page-hero h2 { color: var(--butter); }
+html[data-theme="dark"] body .page-hero p { color: rgba(242,217,141,.86); }
+html[data-theme="dark"] body .page-hero .eyebrow { color: var(--butter); }
+html[data-theme="dark"] body .page-hero .breadcrumb-line { color: rgba(242,217,141,.85); }
+
+/* 5. Butter-background heroes: class details + 404 were butter text on butter */
+html[data-theme="dark"] body .class-detail-hero,
+html[data-theme="dark"] body .error-hero { background: var(--plum); }
+html[data-theme="dark"] body .error-hero { background: linear-gradient(rgba(217,154,154,.14), rgba(217,154,154,.14)), var(--plum); }
+html[data-theme="dark"] body .error-hero h1 { color: var(--rose); }
+html[data-theme="dark"] body .error-hero h2,
+html[data-theme="dark"] body .error-hero .eyebrow { color: var(--butter); }
+html[data-theme="dark"] body .error-hero p { color: rgba(242,217,141,.86); }
+html[data-theme="dark"] body .class-detail-intro h1 { color: var(--butter); }
+html[data-theme="dark"] body .class-detail-intro p,
+html[data-theme="dark"] body .detail-meta,
+html[data-theme="dark"] body .detail-meta span { color: rgba(242,217,141,.9); }
+html[data-theme="dark"] body .detail-meta svg { color: var(--rose); stroke: currentColor; }
+
+/* 6. Newsletter band: butter heading was sitting on rose */
+html[data-theme="dark"] body .newsletter { background: linear-gradient(rgba(217,154,154,.18), rgba(217,154,154,.18)), var(--plum); }
+html[data-theme="dark"] body .newsletter h2 { color: var(--butter); }
+html[data-theme="dark"] body .newsletter .eyebrow { color: var(--butter); }
+html[data-theme="dark"] body .newsletter-form { border-bottom-color: rgba(242,217,141,.35); }
+html[data-theme="dark"] body .newsletter-form input { color: var(--butter); }
+html[data-theme="dark"] body .newsletter-form button { background: var(--butter); color: var(--plum); }
+html[data-theme="dark"] body .newsletter-form button:hover { background: var(--rose); }
+
+/* 7. Light panels that stay light in dark mode need dark ink */
+html[data-theme="dark"] body .contact-info .eyebrow,
+html[data-theme="dark"] body .summary-card .eyebrow,
+html[data-theme="dark"] body .tone-rose .eyebrow,
+html[data-theme="dark"] body .tone-butter .eyebrow { color: var(--plum); }
+html[data-theme="dark"] body .contact-info a,
+html[data-theme="dark"] body .contact-info li,
+html[data-theme="dark"] body .contact-info span { color: var(--plum); border-color: rgba(73,48,71,.25); }
+html[data-theme="dark"] body .summary-card,
+html[data-theme="dark"] body .summary-card span,
+html[data-theme="dark"] body .summary-card strong { color: var(--plum); }
+html[data-theme="dark"] body .tone-rose .hx-meta,
+html[data-theme="dark"] body .tone-butter .hx-meta,
+html[data-theme="dark"] body .tone-rose small,
+html[data-theme="dark"] body .tone-butter small { color: var(--plum); opacity: 1; }
+html[data-theme="dark"] body .tone-rose p,
+html[data-theme="dark"] body .tone-butter p,
+html[data-theme="dark"] body .hx1-group-copy p,
+html[data-theme="dark"] body .hx2-gift-copy p,
+html[data-theme="dark"] body .hx2-term--rose p { color: var(--plum); }
+html[data-theme="dark"] body .hx2-nb-tab.is-active .hx2-nb-no { color: var(--plum); }
+html[data-theme="dark"] body .hx1-od-stamp { color: #8f2f40; border-color: #8f2f40; opacity: 1; }
+
+/* 8. Chips/badges sitting on butter */
+html[data-theme="dark"] body .status { background: rgba(217,154,154,.30); color: var(--butter); }
+html[data-theme="dark"] body .status.ok { background: var(--butter); color: var(--plum); }
+html[data-theme="dark"] body .gallery-tile span { background: var(--butter); color: var(--plum); }
+
+/* 9. Booking steps, calendar and pricing details */
+html[data-theme="dark"] body .booking-step { color: rgba(242,217,141,.78); border-top-color: rgba(242,217,141,.22); }
+html[data-theme="dark"] body .booking-step.active { color: var(--butter); border-top-color: var(--rose); }
+html[data-theme="dark"] body .calendar-day.disabled { opacity: .5; }
+html[data-theme="dark"] body .pc-no { opacity: .8; color: var(--butter); }
+html[data-theme="dark"] body .skip-link { color: var(--plum); }
+
+/* 10. Follow-up fixes: inline-styled text and tinted chips */
+html[data-theme="dark"] body .contact-info .eyebrow,
+html[data-theme="dark"] body .summary-card .eyebrow { color: var(--plum) !important; }
+html[data-theme="dark"] body .calendar-shell span[style*="opacity"] { opacity: .8 !important; }
+html[data-theme="dark"] body .hx1-od-paper dt { color: var(--plum); opacity: .8; }
+html[data-theme="dark"] body .status { background: rgba(217,154,154,.18); border: 1px solid rgba(242,217,141,.28); }
+html[data-theme="dark"] body .status.ok { border-color: var(--butter); }
+html[data-theme="dark"] body .calendar-day.disabled { opacity: .62; }
+html[data-theme="dark"] body .pc-no { opacity: 1; }
+html[data-theme="dark"] body .hx2-term--rose .hx-meta,
+html[data-theme="dark"] body .hx2-term--butter .hx-meta { color: var(--plum); opacity: 1; }
+html[data-theme="dark"] body td .status:not(.ok),
+html[data-theme="dark"] body .dash-row .status:not(.ok) { background: rgba(73,48,71,.55); }

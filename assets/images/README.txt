@@ -1,0 +1,1 @@
+Image folders are organized by content type. The template currently references remote Unsplash CDN image URLs from assets/js/main.js and data.js. Download and replace with licensed local images for production use.
